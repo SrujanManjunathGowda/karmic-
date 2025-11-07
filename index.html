@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karmic Canteen — Signup, Employee & Admin Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url('https://d2rdhxfof4qmbb.cloudfront.net/wp-content/uploads/20180821150600/Indian-Breakfast.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-custom {
+      background: rgba(111, 66, 193, 0.9);
+      color: white;
+    }
+
+    .btn-custom {
+      background-color: #6f42c1;
+      color: white;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background-color: #563d7c;
+    }
+
+    .slogan-box {
+      background: #f0f8ff;
+      border-left: 5px solid #6f42c1;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .feedback-form textarea {
+      resize: none;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-custom p-3 mb-4">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <h3 class="m-0">🍛 Karmic Canteen</h3>
+      <div>
+        <span id="dateTime" class="me-3"></span>
+        <span id="userName" class="me-3 fw-bold"></span>
+        <button id="btnLogout" class="btn btn-light btn-sm d-none">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container overlay">
+    <!-- Signup Section -->
+    <div id="signupSection">
+      <h4 class="text-center mb-3">Create Employee Account</h4>
+      <form id="signupForm" class="mx-auto" style="max-width:400px">
+        <div class="mb-3">
+          <label>Employee ID</label>
+          <input id="empId" type="text" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input id="signupEmail" type="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input id="signupPassword" type="password" class="form-control" required>
+        </div>
+        <button class="btn btn-custom w-100" type="submit">Sign Up</button>
+        <p class="mt-3 text-center">Already have an account? <a href="#" id="goToLogin">Login</a></p>
+      </form>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="d-none">
+      <h4 class="text-center mb-3">Login</h4>
+      <form id="loginForm" class="mx-auto" style="max-width:400px">
+        <div class="mb-3">
+          <label>Email</label>
+          <input id="email" type="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input id="password" type="password" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>Login As</label>
+          <select id="loginRole" class="form-select">
+            <option value="employee">Employee</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-custom w-100" type="submit">Login</button>
+        <p class="mt-3 text-center">Don't have an account? <a href="#" id="goToSignup">Sign Up</a></p>
+      </form>
+    </div>
+
+    <!-- Employee Page -->
+    <div id="employeePage" class="d-none">
+      <div>
+        <label>Employee name</label>
+        <input type="text" class="form-control">
+      </div>
+      <div>
+        <label>Contact number</label>
+        <input type="number" class="form-control">
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 mb-3">
+        <label class="form-label fw-bold">Work location</label>
+        <select class="form-select select2">
+          <option selected>Main office</option>
+          <option>Work From Home</option>
+          <option>Any Others</option>
+        </select>
+      </div>
+
+
+      <h4>Welcome Employee</h4>
+      <p>Select Yes or No for each meal for tomorrow before 9:00 PM.</p>
+      <div id="employeeMenu" class="mb-4"></div>
+
+      <!-- Move feedback section here -->
+      <div id="feedbackSection" class="mt-4">
+        <h5>💬 Share Your Feedback</h5>
+        <form id="feedbackForm" class="feedback-form">
+          <textarea class="form-control mb-3" id="feedbackText" rows="1"
+            placeholder="Your feedback helps us improve!"></textarea>
+          <button class="btn btn-custom" type="submit">Submit Feedback</button>
+        </form>
+      </div>
+
+      <div class="mt-4">
+        <a href="#" id="openCampaigns">🌿 View Food Saving Campaigns</a>
+      </div>
+    </div>
+    <div id="campaignPage" class="d-none">
+      <h4>Food Saving Campaigns</h4>
+      <div class="row" id="campaignList"></div>
+      <div class="text-center mt-3">
+        <button id="donateButton" class="btn btn-success">🤝 Interested in Donating Food or Groceries</button>
+      </div>
+      <div class="mt-3">
+        <a href="#" id="backToEmployee">⬅️ Back to Employee Page</a>
+      </div>
+    </div>
+
+
+
+    <!-- Admin Page -->
+    <div id="adminPage" class="d-none">
+      <h4>Welcome Admin</h4>
+      <p>Meal Confirmation Counts:</p>
+      <div id="mealCounts" class="mb-4"></div>
+      <button id="btnEditMenu" class="btn btn-outline-success btn-sm">✏️ Edit Weekly Menu</button>
+      <div id="weeklyMenu" class="row mt-3"></div>
+      <div class="mt-4">
+        <h5>🎉 Festival Celebration Notifications</h5>
+        <form id="festivalForm" class="d-flex gap-2">
+          <input type="text" id="festivalMessage" class="form-control" placeholder="Enter festival greeting or message">
+          <button class="btn btn-custom" type="submit">Send to All Employees</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Menu Edit -->
+  <div class="modal fade" id="menuModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Admin — Set Weekly Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="menuForm">
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label>Day</label>
+                <select id="menuDay" class="form-select">
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label>Meal Type</label>
+                <select id="mealType" class="form-select">
+                  <option>Breakfast</option>
+                  <option>Lunch</option>
+                  <option>snacks</option>
+                  <option>Dinner</option>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label>Item</label>
+                <input id="menuItem" class="form-control" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-custom w-100">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let USERS = JSON.parse(localStorage.getItem('USERS') || '[]');
+    if (!USERS.find(u => u.email === 'admin@karmic.com'))
+      USERS.push({ email: 'admin@karmic.com', password: 'admin123', role: 'admin', name: 'Admin' });
+
+    let WEEKLY_MENU = JSON.parse(localStorage.getItem('WEEKLY_MENU') || `{
+  "Monday":{"Breakfast":"Dosa","Lunch":"Rice & Sambar","snacks":"Samosa","Dinner":"Chapathi"},
+  "Tuesday":{"Breakfast":"Idli","Lunch":"Veg Pulav","snacks":"Aloo Baji","Dinner":"Roti & Dal"},
+  "Wednesday":{"Breakfast":"Upma","Lunch":"Curd Rice","snacks":"Pav Bhaji","Dinner":"Fried Rice"},
+  "Thursday":{"Breakfast":"Pongal","Lunch":"Bisi Bele Bath","snacks":"Gobi","Dinner":"Chapathi"},
+  "Friday":{"Breakfast":"Poori","Lunch":"Biryani","snacks":"Pani Puri","Dinner":"Fried Noodles"},
+  "Saturday":{"Breakfast":"Dosa","Lunch":"Veg Meals","snacks":"Veg Puff","Dinner":"Paratha"},
+  "Sunday":{"Breakfast":"Pancake","Lunch":"Veg Pulao","snacks":"French Fries","Dinner":"Pasta"}
+}`);
+
+    let MEAL_RESPONSES = JSON.parse(localStorage.getItem('MEAL_RESPONSES') || '{}');
+    let FEEDBACKS = JSON.parse(localStorage.getItem('FEEDBACKS') || '[]');
+
+    const slogans = [
+      'Save food, save the planet! 🌍',
+      'Every grain counts – eat wisely! 🍚',
+      'Take what you can eat, eat what you take! 🍽️',
+      'Think before you waste – act before it’s too late! ♻️'
+    ];
+
+    const campaignData = [
+      { name: 'Food For All', img: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Zero Waste Movement', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80' },
+      { name: 'Donate a Meal', img: '/donet.webp' }
+    ];
+
+    let currentUser = null;
+
+    const signupSection = document.getElementById('signupSection');
+    const loginSection = document.getElementById('loginSection');
+    const employeePage = document.getElementById('employeePage');
+    const adminPage = document.getElementById('adminPage');
+    const userName = document.getElementById('userName');
+    const btnLogout = document.getElementById('btnLogout');
+    const employeeMenu = document.getElementById('employeeMenu');
+    const mealCounts = document.getElementById('mealCounts');
+    const weeklyMenu = document.getElementById('weeklyMenu');
+    const menuModal = new bootstrap.Modal(document.getElementById('menuModal'));
+    const dateTime = document.getElementById('dateTime');
+
+    setInterval(() => { dateTime.textContent = new Date().toLocaleString(); }, 1000);
+
+    document.getElementById('goToLogin').onclick = () => { signupSection.classList.add('d-none'); loginSection.classList.remove('d-none'); };
+    document.getElementById('goToSignup').onclick = () => { loginSection.classList.add('d-none'); signupSection.classList.remove('d-none'); };
+
+    // Signup
+    document.getElementById('signupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const empId = document.getElementById('empId').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      if (USERS.find(u => u.email === email)) return alert('User already exists!');
+      USERS.push({ empId, email, password, role: 'employee', name: email.split('@')[0] });
+      localStorage.setItem('USERS', JSON.stringify(USERS));
+      alert('Account created! Please login.');
+      signupSection.classList.add('d-none');
+      loginSection.classList.remove('d-none');
+    });
+    document.getElementById('festivalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('festivalMessage').value.trim();
+      if (!msg) return alert('Please enter a message');
+      USERS.filter(u => u.role === 'employee').forEach(u => {
+        alert(`Festival Notification to ${u.email}: ${msg}`);
+      });
+      document.getElementById('festivalMessage').value = '';
+    });
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('loginRole').value;
+      const user = USERS.find(u => u.email === email && u.password === password && u.role === role);
+      if (!user) return alert('Invalid credentials or role');
+      currentUser = user;
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      showPage();
+    });
+
+    btnLogout.onclick = () => { localStorage.removeItem('currentUser'); location.reload(); };
+
+    function showPage() {
+      signupSection.classList.add('d-none');
+      loginSection.classList.add('d-none');
+      userName.textContent = currentUser.name;
+      btnLogout.classList.remove('d-none');
+      if (currentUser.role === 'employee') showEmployeePage();
+      else showAdminPage();
+    }
+
+    function showEmployeePage() {
+      employeePage.classList.remove('d-none');
+      const tomorrow = new Date(Date.now() + 86400000).toLocaleDateString('en-US', { weekday: 'long' });
+      const menu = WEEKLY_MENU[tomorrow];
+      const timings = {
+        Breakfast: "8:30–10:00 AM",
+        Lunch: "1:00–2:30 PM",
+        snacks: "5:00–6:30 PM",
+        Dinner: "8:00–9:30 PM"
+      };
+
+      employeeMenu.innerHTML = `
+    <div class='card p-3'>
+      <h5>${tomorrow}</h5>
+      ${['Breakfast', 'Lunch', 'snacks', 'Dinner'].map(meal => `
+        <div class='mb-3'>
+          <p><strong>${meal}:</strong> ${menu[meal]} <small class='text-muted'>(${timings[meal]})</small></p>
+          <button class='btn btn-success me-2' onclick='recordResponse("${meal}","yes")'>✅ Yes</button>
+          <button class='btn btn-danger' onclick='recordResponse("${meal}","no")'>❌ No</button>
+        </div>
+      `).join('')}
+    </div>
+    <div id="sloganBox" class="slogan-box d-none"></div>`;
+    }
+
+    function recordResponse(meal, type) {
+      const today = new Date().toLocaleDateString('en-US');
+      if (!MEAL_RESPONSES[today]) MEAL_RESPONSES[today] = {};
+      if (!MEAL_RESPONSES[today][currentUser.email]) MEAL_RESPONSES[today][currentUser.email] = {};
+      MEAL_RESPONSES[today][currentUser.email][meal] = type;
+      localStorage.setItem('MEAL_RESPONSES', JSON.stringify(MEAL_RESPONSES));
+
+      // ✅ Working greeting and slogan display
+      const box = document.getElementById('sloganBox');
+      box.classList.remove('d-none');
+      const msg = type === 'yes' ? '✅ Thanks for confirming your meal!' : '💚 Thanks for helping reduce food waste!';
+      const slogan = slogans[Math.floor(Math.random() * slogans.length)];
+      box.innerHTML = `<strong>${msg}</strong><br>${slogan}`;
+      updateCounts();
+    }
+
+    // Feedback
+    document.getElementById('feedbackForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('feedbackText').value.trim();
+      if (!text) return alert('Please enter feedback');
+      FEEDBACKS.push({ user: currentUser.email, text, time: new Date().toLocaleString() });
+      localStorage.setItem('FEEDBACKS', JSON.stringify(FEEDBACKS));
+      alert('Thank you for your feedback!');
+      document.getElementById('feedbackText').value = '';
+    });
+
+    document.getElementById('openCampaigns').onclick = () => {
+      employeePage.classList.add('d-none');
+      campaignPage.classList.remove('d-none');
+      const list = document.getElementById('campaignList');
+      list.innerHTML = campaignData.map(c => `
+    <div class='col-md-4 mb-3'>
+      <div class='card'>
+        <img src='${c.img}' class='card-img-top'>
+        <div class='card-body text-center'>
+          <h6>${c.name}</h6>
+          <button class='btn btn-outline-primary btn-sm'>Join Campaign</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+    };
+
+    document.getElementById('backToEmployee').onclick = () => {
+      campaignPage.classList.add('d-none');
+      employeePage.classList.remove('d-none');
+    };
+
+    function showAdminPage() {
+      adminPage.classList.remove('d-none');
+      renderWeeklyMenu();
+      updateCounts();
+    }
+
+    function renderWeeklyMenu() {
+      weeklyMenu.innerHTML = '';
+      Object.keys(WEEKLY_MENU).forEach(day => {
+        const m = WEEKLY_MENU[day];
+        weeklyMenu.innerHTML += `
+      <div class='col-md-4 mb-3'>
+        <div class='card p-3 text-center'>
+          <h5>${day}</h5>
+          <p><strong>Breakfast:</strong> ${m.Breakfast}</p>
+          <p><strong>Lunch:</strong> ${m.Lunch}</p>
+          <p><strong>Snacks:</strong> ${m.snacks}</p>
+          <p><strong>Dinner:</strong> ${m.Dinner}</p>
+        </div>
+      </div>`;
+      });
+    }
+
+    function updateCounts() {
+      const today = new Date().toLocaleDateString('en-US');
+      const data = MEAL_RESPONSES[today] || {};
+      let count = { Breakfast: { yes: 0, no: 0 }, Lunch: { yes: 0, no: 0 }, snacks: { yes: 0, no: 0 }, Dinner: { yes: 0, no: 0 } };
+      Object.values(data).forEach(meals => {
+        ['Breakfast', 'Lunch', 'snacks', 'Dinner'].forEach(meal => {
+          const r = meals[meal];
+          if (r === 'yes') count[meal].yes++;
+          else if (r === 'no') count[meal].no++;
+        });
+      });
+      mealCounts.innerHTML = `
+    <div class='card p-3'>
+      ${['Breakfast', 'Lunch', 'snacks', 'Dinner'].map(m =>
+        `<p><strong>${m}</strong> — ✅ Yes: ${count[m].yes} | ❌ No: ${count[m].no} | 🍽️ Total: ${count[m].yes + count[m].no}</p>`
+      ).join('')}
+    </div>`;
+    }
+
+    document.getElementById('menuForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const d = document.getElementById('menuDay').value;
+      const mt = document.getElementById('mealType').value;
+      const i = document.getElementById('menuItem').value;
+      WEEKLY_MENU[d][mt] = i;
+      localStorage.setItem('WEEKLY_MENU', JSON.stringify(WEEKLY_MENU));
+      menuModal.hide();
+      renderWeeklyMenu();
+    });
+
+    document.getElementById('btnEditMenu').onclick = () => menuModal.show();
+
+    const saved = localStorage.getItem('currentUser');
+    if (saved) { currentUser = JSON.parse(saved); showPage(); }
+  </script>
+</body>
+
+</html>
